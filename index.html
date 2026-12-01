@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="nl">
 <head>
@@ -66,12 +67,16 @@
 <body>
   <main class="tracker" aria-live="polite">
     <h1>DDHRP MEMBERS</h1>
-    <div class="count" id="count">674 / 700</div>
-    <div class="bar" role="progressbar" aria-label="Voortgang naar 700 leden"
-         aria-valuemin="0" aria-valuemax="700" aria-valuenow="674" id="progress">
-      <div class="fill" id="fill" style="width:96.2857%"></div>
+    <div class="count" id="count">674 / 800</div>
+    <div class="bar" role="progressbar"
+         aria-label="Voortgang naar 800 leden"
+         aria-valuemin="0"
+         aria-valuemax="800"
+         aria-valuenow="674"
+         id="progress">
+      <div class="fill" id="fill" style="width:84.25%"></div>
     </div>
-    <p id="remaining">Nog 26 leden tot de giveaway!</p>
+    <p id="remaining">Nog 126 leden tot de giveaway!</p>
   </main>
 
 <script>
@@ -84,27 +89,40 @@
         `https://discord.com/api/v10/invites/${INVITE_CODE}?with_counts=true`,
         { cache: "no-store" }
       );
-      if (!response.ok) throw new Error("Discord API niet bereikbaar");
+
+      if (!response.ok)
+        throw new Error("Discord API niet bereikbaar");
 
       const invite = await response.json();
       const members = invite.approximate_member_count;
-      if (!Number.isFinite(members)) throw new Error("Geen ledental ontvangen");
+
+      if (!Number.isFinite(members))
+        throw new Error("Geen ledental ontvangen");
 
       const percent = Math.min(100, (members / GOAL) * 100);
+
       document.getElementById("count").textContent =
         `${members.toLocaleString("nl-NL")} / ${GOAL}`;
-      document.getElementById("fill").style.width = `${percent}%`;
+
+      document.getElementById("fill").style.width =
+        `${percent}%`;
+
       document.getElementById("progress").setAttribute(
         "aria-valuenow", Math.min(members, GOAL)
       );
 
       const left = Math.max(0, GOAL - members);
-      document.getElementById("remaining").textContent = left === 0
-        ? "700 leden bereikt — giveaway time!"
-        : `Nog ${left} leden tot de giveaway!`;
+
+      document.getElementById("remaining").textContent =
+        left === 0
+          ? "800 leden bereikt — giveaway time!"
+          : `Nog ${left} leden tot de giveaway!`;
+
     } catch (error) {
-      // Keep the last displayed value if Discord cannot be reached.
-      console.warn("DDHRP member count kon niet worden bijgewerkt:", error);
+      console.warn(
+        "DDHRP member count kon niet worden bijgewerkt:",
+        error
+      );
     }
   }
 
